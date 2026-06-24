@@ -2,8 +2,12 @@
 
 > Stop burning tokens on the wrong model. An open-source skill for vibe coders to pick the right AI model for every task.
 
+<div align="center">
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</div>
 
 ---
 
@@ -103,11 +107,11 @@ vibe-model-router/
 
 ## Roadmap
 
-- [ ] **v0.1** — Core skill + examples (current)
-- [ ] **v0.2** — Tool-specific variants (Claude Code version, Cursor version)
-- [ ] **v0.3** — Web UI: paste your project description, get a routing plan
-- [ ] **v0.4** — VS Code extension with inline model-switch suggestions
-- [ ] **v1.0** — Agent-native: auto-switches models mid-session based on task context
+- [ ]  Core skill + examples (current)
+- [ ]  Tool-specific variants (Claude Code version, Cursor version)
+- [ ]  Web UI: paste your project description, get a routing plan
+- [ ]  VS Code extension with inline model-switch suggestions
+- [ ]  Agent-native: auto-switches models mid-session based on task context
 
 ---
 
