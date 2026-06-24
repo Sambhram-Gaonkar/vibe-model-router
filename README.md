@@ -1,132 +1,139 @@
-# 🎯 Vibe Model Router
-
-> Stop burning tokens on the wrong model. An open-source skill for vibe coders to pick the right AI model for every task.
-
 <div align="center">
+🎯 Vibe Model Router
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+Stop burning tokens on the wrong model.
+
+An open-source skill for vibe coders to route every task to the right AI model — and cut API costs by up to 80%.
+
+<br />
+Show Image
+Show Image
+Show Image
 
 </div>
 
----
+The Problem
 
-## The Problem
+Most vibe coders use their top-tier model for everything — architecture design, unit tests, README writing, boilerplate. That's like renting a Formula 1 car for grocery runs.
 
-Most vibe coders use their top-tier model for *everything* — architecture design, unit tests, README writing, all of it. That's like using a Formula 1 engine to go to the grocery store. You're wasting money, burning context windows, and often getting slower results than a cheaper, snappier model would give you.
+Writing 150 unit tests with Claude Opus 4.8  →  ~$112
+Writing 150 unit tests with Claude Haiku 4.5 →  ~$0.75
 
-A $0.005 Haiku call writes your unit tests just as well as a $0.75 Opus call. For 150 test functions, that's the difference between $0.75 and $112.
+Same output quality. 99% cheaper.
 
-## The Solution
+The problem isn't that vibe coders pick the wrong model — it's that no one told them there was a choice.
 
-**Vibe Model Router** is an open-source skill — a structured prompt you add to any AI coding agent. It:
 
-1. Takes your project or task description as input
-2. Breaks it into specific, actionable subtasks
-3. Labels each subtask with the optimal AI model tier
-4. Gives you a cost estimate and a copy-paste task plan
+The Solution
 
-## Quick Start
+Vibe Model Router is a structured prompt (a skill) you drop into any AI coding agent. Give it your project description and it returns a complete task breakdown — each subtask labeled with the most cost-efficient model to use.
 
-### Option A: Use as a System Prompt in Claude Code / Cursor / Windsurf
-Copy the full contents of `SKILL.md` into your agent's system prompt or `CLAUDE.md`.
+Works with Claude Code · Cursor · Windsurf · Aider · any chat interface.
 
-### Option B: One-Shot in Any Chat Interface
-Paste `SKILL.md` content followed by your project description into any AI chat.
 
-### Option C: Add to Your CLAUDE.md
-```bash
-cat SKILL.md >> your-project/CLAUDE.md
-```
+Quick Start
 
----
+Option A — System prompt (recommended)
+Copy the full contents of SKILL.md into your agent's system prompt or CLAUDE.md.
 
-## Model Tiers at a Glance
+Option B — One-shot
+Paste SKILL.md followed by your project description into any AI chat.
 
-| Tier | Models | Best For | Cost |
-|------|--------|----------|------|
-| 🔴 Tier 1 — Frontier | Claude Opus 4.8, GPT-4.5, Gemini 2.5 Pro | Architecture, novel logic, critical decisions | ~$15–75/M tokens |
-| 🟡 Tier 2 — Balanced | Claude Sonnet 4.6, GPT-4o, Gemini 2.0 Flash Pro | Features, APIs, components, integrations | ~$3–15/M tokens |
-| 🟢 Tier 3 — Fast | Claude Haiku 4.5, GPT-4o mini, Gemini Flash 1.5 | Tests, docs, boilerplate, content | ~$0.10–3/M tokens |
-| ⚡ Tier 0 — Specialized | Copilot, Cursor Tab, Ollama | Inline autocomplete, offline use | Subscription / free |
+Option C — Append to an existing project
 
----
+bashcat SKILL.md >> your-project/CLAUDE.md
 
-## Example Output
 
-**Input:** *"Build a SaaS habit tracker with Next.js, Supabase, Stripe payments, and Resend email reminders"*
+Model Tiers
 
-### 🗂️ Project: Habit Tracking SaaS
-**Stack detected:** Next.js 14, Supabase, Stripe, Resend, Vercel
-**Total subtasks:** 12
+TierModelsBest ForCost🔴 Tier 1 — FrontierClaude Opus 4.8, GPT-4.5, Gemini 2.5 ProArchitecture, novel logic, critical decisions~$15–75 / M tokens🟡 Tier 2 — BalancedClaude Sonnet 4.6, GPT-4o, Gemini 2.0 Flash ProFeatures, APIs, UI components, integrations~$3–15 / M tokens🟢 Tier 3 — FastClaude Haiku 4.5, GPT-4o mini, Gemini Flash 1.5Tests, docs, boilerplate, content gen~$0.10–3 / M tokens⚡ Tier 0 — SpecializedCopilot, Cursor Tab, OllamaInline autocomplete, offline / private codeSubscription / free
 
-| # | Subtask | Tier | Model | Reason |
-|---|---------|------|-------|--------|
-| 1 | Design Supabase schema (users, habits, logs, subscriptions) | 🔴 Tier 1 | Claude Opus 4.8 | Schema mistakes compound across the entire app |
-| 2 | Set up Next.js + Supabase auth | 🟡 Tier 2 | Claude Sonnet 4.6 | Well-known integration pattern |
-| 3 | Build habit CRUD API routes | 🟡 Tier 2 | Claude Sonnet 4.6 | Standard REST pattern |
-| 4 | Create dashboard UI with charts | 🟡 Tier 2 | Claude Sonnet 4.6 | Component logic + state management needed |
-| 5 | Integrate Stripe subscriptions + webhooks | 🟡 Tier 2 | Claude Sonnet 4.6 | Known integration, moderate complexity |
-| 6 | Set up Resend email reminders + Supabase cron | 🟡 Tier 2 | Claude Sonnet 4.6 | Multi-service wiring |
-| 7 | Write unit tests for habit logic functions | 🟢 Tier 3 | Claude Haiku 4.5 | Repetitive, deterministic |
-| 8 | Write unit tests for API route handlers | 🟢 Tier 3 | Claude Haiku 4.5 | Pattern-based test generation |
-| 9 | Generate TypeScript types from Supabase schema | 🟢 Tier 3 | Claude Haiku 4.5 | Mechanical boilerplate |
-| 10 | Write landing page copy | 🟢 Tier 3 | Claude Haiku 4.5 | Content generation |
-| 11 | Write README and API docs | 🟢 Tier 3 | Claude Haiku 4.5 | Documentation |
-| 12 | Configure Vercel deployment + env vars | 🟢 Tier 3 | Claude Haiku 4.5 | Standard deployment config |
 
-### 💰 Estimated Cost
-| Tier | # Tasks | Est. Tokens | Est. Cost |
-|------|---------|-------------|-----------|
-| 🔴 Tier 1 | 1 | ~15k | ~$0.75 |
-| 🟡 Tier 2 | 5 | ~60k | ~$0.90 |
-| 🟢 Tier 3 | 6 | ~40k | ~$0.12 |
-| **Total** | **12** | **~115k** | **~$1.77** |
+Rule of thumb: Tier 1 for decisions that are expensive to undo. Tier 3 for anything you'd repeat 5+ times.
 
-vs. using Tier 1 for everything: ~$8.65 → **you save ~80%**
 
----
 
-## File Structure
 
-```
+Example Output
+
+Input prompt:
+
+
+"Build a SaaS habit tracker with Next.js, Supabase, Stripe payments, and Resend email reminders"
+
+
+
+
+🗂️ Project: Habit Tracking SaaS
+
+Stack detected: Next.js 14, Supabase, Stripe, Resend, Vercel
+
+Total subtasks: 12
+
+#SubtaskTierModelReason1Design Supabase schema (users, habits, logs, subscriptions)🔴 Tier 1Claude Opus 4.8Schema mistakes compound across the entire app2Set up Next.js + Supabase auth🟡 Tier 2Claude Sonnet 4.6Well-known integration pattern3Build habit CRUD API routes🟡 Tier 2Claude Sonnet 4.6Standard REST pattern4Create dashboard UI with charts🟡 Tier 2Claude Sonnet 4.6Component logic + state management needed5Integrate Stripe subscriptions + webhooks🟡 Tier 2Claude Sonnet 4.6Known integration, moderate complexity6Set up Resend email reminders + Supabase cron🟡 Tier 2Claude Sonnet 4.6Multi-service wiring7Write unit tests for habit logic functions🟢 Tier 3Claude Haiku 4.5Repetitive, deterministic8Write unit tests for API route handlers🟢 Tier 3Claude Haiku 4.5Pattern-based test generation9Generate TypeScript types from Supabase schema🟢 Tier 3Claude Haiku 4.5Mechanical boilerplate10Write landing page copy🟢 Tier 3Claude Haiku 4.5Content generation11Write README and API docs🟢 Tier 3Claude Haiku 4.5Documentation12Configure Vercel deployment + env vars🟢 Tier 3Claude Haiku 4.5Standard deployment config
+
+💰 Estimated Cost
+
+TierTasksEst. TokensEst. Cost🔴 Tier 11~15k~$0.75🟡 Tier 25~60k~$0.90🟢 Tier 36~40k~$0.12Total12~115k~$1.77
+
+
+Using Tier 1 for everything: ~$8.65 → you save ~80%
+
+
+
+
+How It Works
+
+The skill applies five routing rules to every subtask:
+
+RuleLogicStakesWill a mistake here cause significant rework? → Tier 1NoveltyIs this a genuinely novel problem, or a known pattern? Novel → Tier 1, Pattern → Tier 2RepetitionWill you do a variation of this 5+ times? → Tier 3ContextDoes this require understanding the whole codebase? → Tier 1 or 2RecoveryHow hard is it to fix if the output is wrong? Hard → higher tier
+
+
+Repository Structure
+
 vibe-model-router/
 ├── SKILL.md              ← The skill prompt — start here
 ├── README.md             ← This file
 ├── models/
-│   └── model-tiers.md   ← Detailed model reference + comparison table
+│   └── model-tiers.md   ← Full model reference, costs, decision tree
 ├── examples/
-│   ├── saas-app.md       ← Full breakdown: SaaS app
-│   ├── landing-page.md   ← Full breakdown: Landing page + blog
+│   ├── saas-app.md       ← Full breakdown: SaaS application
+│   ├── landing-page.md   ← Full breakdown: Landing page + MDX blog
 │   └── api-backend.md    ← Full breakdown: REST API backend
-├── CONTRIBUTING.md       ← How to submit model updates
+├── CONTRIBUTING.md       ← How to submit model updates and examples
 └── LICENSE               ← MIT
-```
 
----
 
-## Roadmap
+Roadmap
 
-- [ ]  Core skill + examples (current)
-- [ ]  Tool-specific variants (Claude Code version, Cursor version)
-- [ ]  Web UI: paste your project description, get a routing plan
-- [ ]  VS Code extension with inline model-switch suggestions
-- [ ]  Agent-native: auto-switches models mid-session based on task context
 
----
+ Core skill prompt + examples
+ Tool-specific variants (Claude Code, Cursor, Windsurf)
+ Web UI — paste your project description, get a routing plan instantly
+ VS Code extension with inline model-switch suggestions
+ Agent-native auto model switching mid-session
 
-## Contributing
+
+
+Contributing
 
 Models change fast. Help keep this skill accurate:
 
-- **Model update** → Open an issue or PR to change a tier assignment
-- **New example** → Add a task breakdown in `/examples/`
-- **New model** → Use the [Model Suggestion issue template](.github/ISSUE_TEMPLATE/model-suggestion.md)
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
+Model tier changed? → Open a PR updating models/model-tiers.md
+New example? → Add a breakdown in /examples
+New model? → Use the Model Suggestion issue template
 
----
 
-## License
+See CONTRIBUTING.md for full guidelines.
+
+
+License
 
 MIT — use it freely, contribute back.
+
+
+<div align="center">
+If this saved you money or time, consider giving it a ⭐ — it helps others find it.
+
+</div>
