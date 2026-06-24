@@ -1,139 +1,150 @@
 <div align="center">
-🎯 Vibe Model Router
+  <h1>🎯 Vibe Model Router</h1>
+  <p><strong>Stop burning tokens on the wrong model.</strong><br/>
+  An open-source skill that routes every subtask to the right AI model — cutting API costs by up to 80%.</p>
 
-Stop burning tokens on the wrong model.
-
-An open-source skill for vibe coders to route every task to the right AI model — and cut API costs by up to 80%.
-
-<br />
-Show Image
-Show Image
-Show Image
-
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+  [![Stars](https://img.shields.io/github/stars/Sambhram-Gaonkar/vibe-model-router?style=social)](https://github.com/Sambhram-Gaonkar/vibe-model-router/stargazers)
 </div>
 
-The Problem
+---
 
-Most vibe coders use their top-tier model for everything — architecture design, unit tests, README writing, boilerplate. That's like renting a Formula 1 car for grocery runs.
+## The Problem
 
-Writing 150 unit tests with Claude Opus 4.8  →  ~$112
-Writing 150 unit tests with Claude Haiku 4.5 →  ~$0.75
+Most vibe coders use their top-tier model for _everything._ Architecture, unit tests, README files — all routed to Opus or GPT-4.
+
+```
+150 unit tests with Claude Opus 4.8   →  ~$112.00
+150 unit tests with Claude Haiku 4.5  →  ~$0.75
 
 Same output quality. 99% cheaper.
+```
 
-The problem isn't that vibe coders pick the wrong model — it's that no one told them there was a choice.
+The problem isn't picking the wrong model — it's not knowing there's a choice.
 
+---
 
-The Solution
+## What It Does
 
-Vibe Model Router is a structured prompt (a skill) you drop into any AI coding agent. Give it your project description and it returns a complete task breakdown — each subtask labeled with the most cost-efficient model to use.
+Drop [`SKILL.md`](SKILL.md) into any AI coding agent. Give it a project description. It returns a complete task breakdown — each subtask labeled with the right model tier and an estimated cost.
 
-Works with Claude Code · Cursor · Windsurf · Aider · any chat interface.
+Works with **Claude Code · Cursor · Windsurf · Aider · any chat interface.**
 
+---
 
-Quick Start
+## Quick Start
 
-Option A — System prompt (recommended)
-Copy the full contents of SKILL.md into your agent's system prompt or CLAUDE.md.
+```bash
+# Option 1 — append to an existing project
+cat SKILL.md >> your-project/CLAUDE.md
 
-Option B — One-shot
-Paste SKILL.md followed by your project description into any AI chat.
+# Option 2 — one-shot in any chat
+# Paste SKILL.md content + your project description
+```
 
-Option C — Append to an existing project
+Or copy [`SKILL.md`](SKILL.md) directly into your agent's system prompt.
 
-bashcat SKILL.md >> your-project/CLAUDE.md
+---
 
+## Model Tiers
 
-Model Tiers
+| | Tier | Models | Best For | Cost |
+|--|------|--------|----------|------|
+| 🔴 | **Frontier** | Claude Opus 4.8, GPT-4.5, Gemini 2.5 Pro | Architecture, novel logic, critical decisions | ~$15–75 / M |
+| 🟡 | **Balanced** | Claude Sonnet 4.6, GPT-4o, Gemini 2.0 Flash | Features, APIs, UI components, integrations | ~$3–15 / M |
+| 🟢 | **Fast** | Claude Haiku 4.5, GPT-4o mini, Gemini Flash | Tests, docs, boilerplate, content | ~$0.10–3 / M |
+| ⚡ | **Specialized** | Copilot, Cursor Tab, Ollama | Inline autocomplete, offline / private code | Free / sub |
 
-TierModelsBest ForCost🔴 Tier 1 — FrontierClaude Opus 4.8, GPT-4.5, Gemini 2.5 ProArchitecture, novel logic, critical decisions~$15–75 / M tokens🟡 Tier 2 — BalancedClaude Sonnet 4.6, GPT-4o, Gemini 2.0 Flash ProFeatures, APIs, UI components, integrations~$3–15 / M tokens🟢 Tier 3 — FastClaude Haiku 4.5, GPT-4o mini, Gemini Flash 1.5Tests, docs, boilerplate, content gen~$0.10–3 / M tokens⚡ Tier 0 — SpecializedCopilot, Cursor Tab, OllamaInline autocomplete, offline / private codeSubscription / free
+> **Rule of thumb:** 🔴 for decisions expensive to undo. 🟢 for anything repeated 5+ times.
 
+---
 
-Rule of thumb: Tier 1 for decisions that are expensive to undo. Tier 3 for anything you'd repeat 5+ times.
+## Example Output
 
+<details>
+<summary><strong>Input:</strong> "Build a SaaS habit tracker — Next.js, Supabase, Stripe, Resend"</summary>
 
+<br/>
 
+**Stack detected:** Next.js 14, Supabase, Stripe, Resend, Vercel
 
-Example Output
+| # | Subtask | Tier | Model |
+|---|---------|------|-------|
+| 1 | Design Supabase schema | 🔴 Tier 1 | Claude Opus 4.8 |
+| 2 | Set up Next.js + Supabase auth | 🟡 Tier 2 | Claude Sonnet 4.6 |
+| 3 | Build habit CRUD API routes | 🟡 Tier 2 | Claude Sonnet 4.6 |
+| 4 | Create dashboard UI with charts | 🟡 Tier 2 | Claude Sonnet 4.6 |
+| 5 | Integrate Stripe subscriptions + webhooks | 🟡 Tier 2 | Claude Sonnet 4.6 |
+| 6 | Set up Resend email reminders + cron | 🟡 Tier 2 | Claude Sonnet 4.6 |
+| 7 | Write unit tests for habit logic | 🟢 Tier 3 | Claude Haiku 4.5 |
+| 8 | Write unit tests for API routes | 🟢 Tier 3 | Claude Haiku 4.5 |
+| 9 | Generate TypeScript types from schema | 🟢 Tier 3 | Claude Haiku 4.5 |
+| 10 | Write landing page copy | 🟢 Tier 3 | Claude Haiku 4.5 |
+| 11 | Write README and API docs | 🟢 Tier 3 | Claude Haiku 4.5 |
+| 12 | Configure Vercel deployment | 🟢 Tier 3 | Claude Haiku 4.5 |
 
-Input prompt:
+**Estimated cost: ~$1.77** vs ~$8.65 with Tier 1 for everything → **80% savings**
 
+</details>
 
-"Build a SaaS habit tracker with Next.js, Supabase, Stripe payments, and Resend email reminders"
+---
 
+## Routing Rules
 
+The skill picks a tier using five rules applied in order:
 
+1. **Stakes** — Mistake causes major rework? → 🔴 Tier 1
+2. **Novelty** — Novel problem vs known pattern? Novel → 🔴, Pattern → 🟡
+3. **Repetition** — Same task 5+ times? → 🟢 Tier 3
+4. **Context** — Needs full codebase understanding? → 🔴 or 🟡
+5. **Recovery** — Hard to fix if wrong? → Go higher
 
-🗂️ Project: Habit Tracking SaaS
+---
 
-Stack detected: Next.js 14, Supabase, Stripe, Resend, Vercel
+## Repository
 
-Total subtasks: 12
-
-#SubtaskTierModelReason1Design Supabase schema (users, habits, logs, subscriptions)🔴 Tier 1Claude Opus 4.8Schema mistakes compound across the entire app2Set up Next.js + Supabase auth🟡 Tier 2Claude Sonnet 4.6Well-known integration pattern3Build habit CRUD API routes🟡 Tier 2Claude Sonnet 4.6Standard REST pattern4Create dashboard UI with charts🟡 Tier 2Claude Sonnet 4.6Component logic + state management needed5Integrate Stripe subscriptions + webhooks🟡 Tier 2Claude Sonnet 4.6Known integration, moderate complexity6Set up Resend email reminders + Supabase cron🟡 Tier 2Claude Sonnet 4.6Multi-service wiring7Write unit tests for habit logic functions🟢 Tier 3Claude Haiku 4.5Repetitive, deterministic8Write unit tests for API route handlers🟢 Tier 3Claude Haiku 4.5Pattern-based test generation9Generate TypeScript types from Supabase schema🟢 Tier 3Claude Haiku 4.5Mechanical boilerplate10Write landing page copy🟢 Tier 3Claude Haiku 4.5Content generation11Write README and API docs🟢 Tier 3Claude Haiku 4.5Documentation12Configure Vercel deployment + env vars🟢 Tier 3Claude Haiku 4.5Standard deployment config
-
-💰 Estimated Cost
-
-TierTasksEst. TokensEst. Cost🔴 Tier 11~15k~$0.75🟡 Tier 25~60k~$0.90🟢 Tier 36~40k~$0.12Total12~115k~$1.77
-
-
-Using Tier 1 for everything: ~$8.65 → you save ~80%
-
-
-
-
-How It Works
-
-The skill applies five routing rules to every subtask:
-
-RuleLogicStakesWill a mistake here cause significant rework? → Tier 1NoveltyIs this a genuinely novel problem, or a known pattern? Novel → Tier 1, Pattern → Tier 2RepetitionWill you do a variation of this 5+ times? → Tier 3ContextDoes this require understanding the whole codebase? → Tier 1 or 2RecoveryHow hard is it to fix if the output is wrong? Hard → higher tier
-
-
-Repository Structure
-
+```
 vibe-model-router/
-├── SKILL.md              ← The skill prompt — start here
-├── README.md             ← This file
+├── SKILL.md              ← Start here — the core skill prompt
 ├── models/
 │   └── model-tiers.md   ← Full model reference, costs, decision tree
 ├── examples/
-│   ├── saas-app.md       ← Full breakdown: SaaS application
-│   ├── landing-page.md   ← Full breakdown: Landing page + MDX blog
-│   └── api-backend.md    ← Full breakdown: REST API backend
-├── CONTRIBUTING.md       ← How to submit model updates and examples
-└── LICENSE               ← MIT
+│   ├── saas-app.md
+│   ├── landing-page.md
+│   └── api-backend.md
+└── CONTRIBUTING.md
+```
 
+---
 
-Roadmap
+## Roadmap
 
+- [x] Core skill prompt + examples
+- [ ] Tool-specific variants (Claude Code, Cursor, Windsurf)
+- [ ] Web UI — paste a description, get a routing plan
+- [ ] VS Code extension with inline model-switch suggestions
+- [ ] Agent-native auto model switching mid-session
 
- Core skill prompt + examples
- Tool-specific variants (Claude Code, Cursor, Windsurf)
- Web UI — paste your project description, get a routing plan instantly
- VS Code extension with inline model-switch suggestions
- Agent-native auto model switching mid-session
+---
 
+## Contributing
 
+Models change fast — help keep this accurate.
 
-Contributing
+- **Tier update** → PR to [`models/model-tiers.md`](models/model-tiers.md)
+- **New example** → Add to [`/examples`](examples/)
+- **New model** → Use the [issue template](.github/ISSUE_TEMPLATE/model-suggestion.md)
 
-Models change fast. Help keep this skill accurate:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+---
 
-Model tier changed? → Open a PR updating models/model-tiers.md
-New example? → Add a breakdown in /examples
-New model? → Use the Model Suggestion issue template
+## License
 
-
-See CONTRIBUTING.md for full guidelines.
-
-
-License
-
-MIT — use it freely, contribute back.
-
+MIT — use freely, contribute back.
 
 <div align="center">
-If this saved you money or time, consider giving it a ⭐ — it helps others find it.
-
+<br/>
+If this saved you money, a ⭐ helps others find it.
 </div>
